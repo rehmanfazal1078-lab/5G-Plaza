@@ -257,7 +257,18 @@ function setupFilters() {
 
 // Function to handle buy now
 function buyNow(mobileName) {
-    alert(`Thank you for your interest in ${mobileName}!\n\nOur sales team will contact you shortly to complete your purchase.`);
+    const mobile = mobilePhones.find(m => m.name === mobileName);
+    if (mobile) {
+        // Set the selected model in the form
+        document.getElementById('selectedModel').value = `${mobile.name} - ${mobile.price}`;
+        
+        // Show the modal
+        const modal = document.getElementById('buyModal');
+        modal.classList.add('show');
+        
+        // Prevent body scroll when modal is open
+        document.body.style.overflow = 'hidden';
+    }
 }
 
 // Function to view details
@@ -308,6 +319,45 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
     e.preventDefault();
     alert('Thank you for contacting us! We will get back to you shortly.');
     this.reset();
+});
+
+// Modal functionality
+const modal = document.getElementById('buyModal');
+const closeModal = document.querySelector('.close-modal');
+
+// Close modal when clicking X
+closeModal.addEventListener('click', function() {
+    modal.classList.remove('show');
+    document.body.style.overflow = 'auto';
+});
+
+// Close modal when clicking outside
+window.addEventListener('click', function(event) {
+    if (event.target === modal) {
+        modal.classList.remove('show');
+        document.body.style.overflow = 'auto';
+    }
+});
+
+// Close modal with Escape key
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape' && modal.classList.contains('show')) {
+        modal.classList.remove('show');
+        document.body.style.overflow = 'auto';
+    }
+});
+
+// Handle buy form submission
+document.getElementById('buyForm').addEventListener('submit', function(e) {
+    // Let the form submit naturally to Web3Forms
+    // Show a loading message
+    const submitBtn = this.querySelector('.btn-submit');
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'Submitting...';
+    submitBtn.disabled = true;
+    
+    // Note: Web3Forms will handle the actual submission
+    // The form will redirect to the success page
 });
 
 // Scroll animations

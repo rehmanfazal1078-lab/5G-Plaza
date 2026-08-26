@@ -200,6 +200,60 @@
         </div>
     </footer>
 
+    <!-- Buy Now Modal -->
+    <div id="buyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Complete Your Purchase</h2>
+            <form id="buyForm" action="https://api.web3forms.com/submit" method="POST">
+                <!-- Web3Forms Access Key -->
+                <input type="hidden" name="access_key" value="327cca49-aa05-4c5b-9ab4-6d155420d80e">
+                
+                <!-- Hidden field for redirect after submission -->
+                <input type="hidden" name="redirect" value="https://web3forms.com/success">
+                
+                <div class="form-group">
+                    <label for="customerName">Full Name *</label>
+                    <input type="text" id="customerName" name="name" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerPhone">Phone Number *</label>
+                    <input type="tel" id="customerPhone" name="phone" placeholder="Enter your phone number" required pattern="[0-9]{10,15}">
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerEmail">Email Address *</label>
+                    <input type="email" id="customerEmail" name="email" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="selectedModel">Selected Model *</label>
+                    <input type="text" id="selectedModel" name="model" readonly required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerAddress">Delivery Address *</label>
+                    <textarea id="customerAddress" name="address" placeholder="Enter your delivery address" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerIssue">Comments / Special Requirements</label>
+                    <textarea id="customerIssue" name="comments" placeholder="Any specific requirements, color preference, or questions?" rows="4"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="terms" required>
+                        I agree to the terms and conditions *
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-submit">Submit Order</button>
+            </form>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
